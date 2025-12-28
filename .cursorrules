@@ -1,0 +1,113 @@
+# 个人记账应用后端 API 项目规则
+
+# 项目结构描述
+structure:
+  - app/                    # 主应用目录
+    - api/                  # API 路由目录
+      - v1/                # API 版本1
+        - endpoints/       # API 端点
+    - core/                # 核心配置
+    - crud/                # 数据库操作
+    - db/                  # 数据库相关
+      - migrations/        # 数据库迁移文件
+    - models/              # 数据模型
+    - schemas/             # Pydantic 模型
+    - utils/               # 工具函数
+  - tests/                 # 测试目录
+  - alembic/               # 数据库迁移配置
+  - logs/                  # 日志文件目录
+
+# 代码风格规范
+style:
+  python:
+    max_line_length: 88    # 使用 black 格式化工具的标准
+    indent: 4             # Python 标准缩进
+    quotes: double        # 优先使用双引号
+    docstring: google     # 使用 Google 风格的文档字符串
+
+# 命名规范
+naming:
+  files:
+    pattern: snake_case   # 文件名使用蛇形命名
+  classes:
+    pattern: PascalCase   # 类名使用帕斯卡命名
+  functions:
+    pattern: snake_case   # 函数名使用蛇形命名
+  variables:
+    pattern: snake_case   # 变量名使用蛇形命名
+  constants:
+    pattern: UPPER_CASE   # 常量使用大写字母
+
+# 导入规则
+imports:
+  order:
+    - standard_library    # 标准库优先
+    - third_party        # 第三方库其次
+    - local             # 本地模块最后
+  style: absolute        # 使用绝对导入
+
+# API 规范
+api:
+  version: v1            # 当前 API 版本
+  prefix: /api/v1        # API 前缀
+  response_format:       # 统一响应格式
+    success:
+      status_code: 200
+      structure:
+        data: any
+        message: string
+    error:
+      structure:
+        error: string
+        detail: string
+
+# 数据库规范
+database:
+  naming:
+    tables: snake_case    # 表名使用蛇形命名
+    columns: snake_case   # 列名使用蛇形命名
+  constraints:
+    foreign_keys: required # 必须定义外键关系
+    indexes: recommended  # 推荐使用索引
+
+# 文档规范
+documentation:
+  api:
+    format: OpenAPI      # 使用 OpenAPI 规范
+    required: true       # 必须提供 API 文档
+  code:
+    docstring: required  # 必须提供文档字符串
+    comments: encouraged # 鼓励添加注释
+
+# 测试规范
+testing:
+  framework: pytest      # 使用 pytest 测试框架
+  coverage:
+    minimum: 80         # 最低测试覆盖率要求
+  required:
+    unit_tests: true    # 必须包含单元测试
+    integration_tests: true # 必须包含集成测试
+
+# 安全规则
+security:
+  authentication:
+    required: true      # 需要身份认证
+    method: JWT        # 使用 JWT 认证
+  sensitive_data:
+    env_vars: required # 敏感数据必须使用环境变量
+    encryption: required # 敏感数据必须加密
+
+# 日志规范
+logging:
+  level: INFO          # 默认日志级别
+  format: structured   # 使用结构化日志
+  required: true      # 必须进行日志记录
+
+# 性能规范
+performance:
+  database:
+    max_connections: 100 # 最大数据库连接数
+    timeout: 30        # 数据库操作超时时间
+  api:
+    rate_limit: true   # 启用速率限制
+    timeout: 30       # API 请求超时时间 
